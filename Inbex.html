@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আত্ব তাকওয়া ইসলামি তহবিল</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              purple: '#6366f1',
+              peach: '#f97316',
+              yellow: '#fbbf24',
+              teal: '#14b8a6',
+              dark: '#110f33',
+              light: '#fcfaf6',
+            },
+          },
+          fontFamily: {
+            bengali: ['"Hind Siliguri"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * { font-family: 'Hind Siliguri', sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #f6f5f9;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(140px);
+      z-index: 0;
+      opacity: 0.50;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .blob-purple {
+      background: radial-gradient(circle, #c084fc 0%, #818cf8 100%);
+      width: 600px; height: 600px;
+      top: -5%; left: -10%;
+    }
+    .blob-peach {
+      background: radial-gradient(circle, #fdba74 0%, #f472b6 100%);
+      width: 650px; height: 650px;
+      top: 25%; right: -15%;
+    }
+    .blob-yellow {
+      background: radial-gradient(circle, #fef08a 0%, #fca5a5 100%);
+      width: 500px; height: 500px;
+      bottom: 30%; left: -5%;
+    }
+    .blob-teal {
+      background: radial-gradient(circle, #2dd4bf 0%, #38bdf8 100%);
+      width: 550px; height: 550px;
+      bottom: -5%; right: 5%;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .ornament { display: flex; align-items: center; gap: 12px; justify-content: center; }
+    .ornament::before, .ornament::after {
+      content: ''; flex: 1; max-width: 100px; height: 1px;
+      background: linear-gradient(to right, transparent, #818cf8);
+    }
+    .ornament::after { background: linear-gradient(to left, transparent, #818cf8); }
+
+    .lift { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .lift:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px -15px rgba(99, 102, 241, 0.15);
+      background: rgba(255, 255, 255, 0.75);
+      border-color: rgba(99, 102, 241, 0.25);
+    }
+
+    @keyframes fillBar { from { width: 0 } to { width: 85% } }
+    .bar-fill { animation: fillBar 1.8s ease-out .4s both; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s cubic-bezier(0.16, 1, 0.3, 1), transform .8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    #mobile-menu { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    #mobile-menu.open { max-height: 500px; }
+
+    @keyframes pulse-glow { 0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,0.25)} 50%{box-shadow:0 0 0 10px rgba(99,102,241,0)} }
+    .pulse-glow { animation: pulse-glow 3s infinite; }
+
+    .carousel-container { scroll-behavior: smooth; scrollbar-width: none; }
+    .carousel-container::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+
+<body class="antialiased text-brand-dark min-h-screen">
+
+<div class="blob blob-purple"></div>
+<div class="blob blob-peach"></div>
+<div class="blob blob-yellow"></div>
+<div class="blob blob-teal"></div>
+
+<!-- NAVIGATION -->
+<nav class="fixed inset-x-0 top-0 z-50 glass-nav transition-all duration-300 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-20">
+      <a href="#home" class="flex items-center gap-3">
+        <div class="pulse-glow w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0 bg-gradient-to-tr from-brand-purple to-brand-peach">
+          <i class="fas fa-star-and-crescent text-white text-lg"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="block text-brand-dark font-black text-base tracking-wide">আত্ব তাকওয়া</span>
+          <span class="block text-xs font-semibold text-brand-purple">ইসলামি তহবিল</span>
+        </div>
+      </a>
+
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#home" class="text-sm font-semibold text-brand-dark/80 hover:text-brand-purple transition-all relative group py-2">
+          হোম<span class="absolute bottom-0 left-0 w-full h-[2px] bg-brand-purple transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+        </a>
+        <a href="#mission" class="text-sm font-semibold text-brand-dark/80 hover:text-brand-purple transition-all relative group py-2">
+          লক্ষ্য ও উদ্দেশ্য<span class="absolute bottom-0 left-0 w-full h-[2px] bg-brand-purple transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+        </a>
+        <a href="#members" class="text-sm font-semibold text-brand-dark/80 hover:text-brand-purple transition-all relative group py-2">
+          সদস্যবৃন্দ<span class="absolute bottom-0 left-0 w-full h-[2px] bg-brand-purple transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+        </a>
+        <a href="#fund" class="text-sm font-semibold text-brand-dark/80 hover:text-brand-purple transition-all relative group py-2">
+          তহবিল বিবরণী<span class="absolute bottom-0 left-0 w-full h-[2px] bg-brand-purple transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+        </a>
+        <a href="#contact" class="text-sm font-semibold text-brand-dark/80 hover:text-brand-purple transition-all relative group py-2">
+          যোগাযোগ<span class="absolute bottom-0 left-0 w-full h-[2px] bg-brand-purple transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300"></span>
+        </a>
+        <a href="tel:01871249354" class="ml-2 px-6 py-2.5 rounded-full text-sm font-bold text-white transition-all hover:shadow-lg hover:shadow-indigo-500/20 bg-gradient-to-r from-brand-purple to-brand-teal hover:scale-105 active:scale-95 transform cursor-pointer flex items-center gap-2">
+          <i class="fas fa-phone-volume text-xs"></i> যোগাযোগ
+        </a>
+      </div>
+
+      <button id="hamburger" class="md:hidden text-brand-dark focus:outline-none" aria-label="মেনু">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <div id="mobile-menu" class="md:hidden">
+      <div class="py-4 border-t border-brand-dark/5 flex flex-col gap-3 bg-white/95 px-4 rounded-b-2xl shadow-xl">
+        <a href="#home" class="font-semibold text-brand-dark/80 text-sm py-1.5 hover:text-brand-purple">হোম</a>
+        <a href="#mission" class="font-semibold text-brand-dark/80 text-sm py-1.5 hover:text-brand-purple">আমাদের লক্ষ্য</a>
+        <a href="#members" class="font-semibold text-brand-dark/80 text-sm py-1.5 hover:text-brand-purple">সদস্যবৃন্দ</a>
+        <a href="#fund" class="font-semibold text-brand-dark/80 text-sm py-1.5 hover:text-brand-purple">তহবিল বিবরণী</a>
+        <a href="#contact" class="font-semibold text-brand-dark/80 text-sm py-1.5 hover:text-brand-purple">যোগাযোগ</a>
+        <a href="tel:01871249354" class="text-center px-5 py-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-brand-purple to-brand-teal mt-2 w-full cursor-pointer flex items-center justify-center gap-2">
+          <i class="fas fa-phone-volume text-sm"></i> সদস্য হোন
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- HERO -->
+<section id="home" class="relative pt-32 md:pt-40 pb-20 md:pb-28 min-h-screen flex items-center bg-cover bg-center bg-no-repeat" style="background-image: url('1000077596.jpg');">
+  <div class="absolute inset-0 bg-gradient-to-b from-brand-dark/95 via-brand-dark/80 to-brand-dark/20 lg:bg-gradient-to-r lg:from-brand-dark lg:via-brand-dark/80 lg:to-transparent z-0 pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div class="lg:col-span-7 text-left space-y-6 md:space-y-8 lg:pr-10">
+
+        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full text-xs font-semibold tracking-wide fade-up shadow-sm border border-white/20 bg-white/10 text-brand-yellow backdrop-blur-md">
+          <i class="fas fa-location-dot text-brand-peach"></i>
+          ইমান্দিপুর, সাভার, ঢাকা — ১৩৪০
+        </div>
+
+        <div class="fade-up space-y-2">
+          <span class="text-sm font-bold tracking-widest uppercase text-brand-yellow">আত্ব তাকওয়া ইসলামি তহবিল</span>
+          <h2 class="text-xl md:text-2xl font-bold text-white/90 tracking-tight">
+            হালাল ব্যবসা <span class="text-brand-peach">•</span> মানবসেবা <span class="text-brand-peach">•</span> আল্লাহর সন্তুষ্টি
+          </h2>
+          <div class="h-1 w-36 bg-gradient-to-r from-brand-purple to-brand-peach rounded-full"></div>
+        </div>
+
+        <div class="space-y-3 fade-up">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight text-white tracking-tight drop-shadow-md">
+            আত্ব-ত্বাকওয়া <br />
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-brand-purple via-brand-peach to-brand-teal drop-shadow-none">
+              ইসলামি তহবিলের
+            </span> পথচলা
+          </h1>
+        </div>
+
+        <p class="text-white/80 text-base md:text-lg leading-relaxed max-w-xl font-medium fade-up drop-shadow-sm">
+          আমাদের স্বপ্ন আল্লাহর ওপর পূর্ণ তাওয়াক্কুল রেখে এবং রাসূলুল্লাহ ﷺ-এর দেখানো পথ অনুসরণ করে এমন একটি সুদমুক্ত হালাল ব্যবসায়িক ব্যবস্থা গড়ে তোলা, যা সমাজের মানুষের জন্য সত্যিকারের আশার আলো হবে। ইনশাআল্লাহ!
+        </p>
+
+        <div class="rounded-2xl p-6 max-w-lg fade-up shadow-lg border border-white/10 bg-white/10 backdrop-blur-md">
+          <div class="flex items-start gap-4">
+            <span class="text-3xl font-serif text-brand-peach select-none leading-none">"</span>
+            <div>
+              <p class="text-base font-bold leading-relaxed text-white">
+                "আল্লাহ ব্যবসাকে হালাল এবং সুদকে হারাম করেছেন"
+              </p>
+              <p class="text-xs font-bold text-brand-yellow mt-1">— সুরা বাকারা: ২৭৫</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-4 pt-2 fade-up">
+          <a href="tel:01871249354" class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-2xl font-bold text-base text-white transition-all hover:opacity-95 hover:shadow-xl hover:shadow-indigo-500/20 bg-gradient-to-r from-brand-purple to-brand-peach transform hover:-translate-y-1 active:scale-95 cursor-pointer">
+            <i class="fas fa-phone-volume text-sm"></i> ফোন করুন
+          </a>
+          <a href="#mission" class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-2xl font-bold text-base text-white bg-white/10 hover:bg-white hover:text-brand-dark border border-white/20 transition-all hover:shadow-xl transform hover:-translate-y-1 active:scale-95">
+            <i class="fas fa-circle-info"></i> লক্ষ্য ও উদ্দেশ্য
+          </a>
+        </div>
+
+        <div class="fade-up inline-grid grid-cols-3 divide-x divide-white/20 rounded-2xl overflow-hidden shadow-lg border border-white/10 bg-white/10 backdrop-blur-md">
+          <div class="px-6 py-4 text-center">
+            <div class="text-2xl font-extrabold text-white">১১ জন</div>
+            <div class="text-[10px] text-white/70 font-bold tracking-wider mt-0.5">সদস্য পরিবার</div>
+          </div>
+          <div class="px-6 py-4 text-center">
+            <div class="text-2xl font-extrabold text-white">২,০০,০০০+</div>
+            <div class="text-[10px] text-white/70 font-bold tracking-wider mt-0.5">মোট তহবিল জমা</div>
+          </div>
+          <div class="px-6 py-4 text-center">
+            <div class="text-2xl font-extrabold text-white">১০০%</div>
+            <div class="text-[10px] text-white/70 font-bold tracking-wider mt-0.5">সুদমুক্ত হালাল</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="hidden lg:block lg:col-span-5"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MISSION & VISION -->
+<section id="mission" class="py-20 md:py-28 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-brand-purple/20 bg-white/40 text-brand-purple inline-block mb-3">আমাদের পরিচয়</span>
+      <h2 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tight">আমাদের লক্ষ্য ও উদ্দেশ্য</h2>
+      <div class="ornament text-brand-purple text-base font-semibold mt-4">﷽</div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
+      <div class="glass-card rounded-2xl p-6 text-center shadow-lg shadow-indigo-950/5">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 bg-gradient-to-tr from-brand-purple to-indigo-500 shadow-md">
+          <i class="fas fa-heart text-white text-lg"></i>
+        </div>
+        <h3 class="text-base font-bold text-brand-dark">আল্লাহর ওপর তাওয়াক্কুল</h3>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center shadow-lg shadow-indigo-950/5">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 bg-gradient-to-tr from-brand-peach to-orange-400 shadow-md">
+          <i class="fas fa-book-open text-white text-lg"></i>
+        </div>
+        <h3 class="text-base font-bold text-brand-dark">রাসূলুল্লাহ ﷺ-এর আদর্শ</h3>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center shadow-lg shadow-indigo-950/5">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 bg-gradient-to-tr from-brand-teal to-cyan-500 shadow-md">
+          <i class="fas fa-store text-white text-lg"></i>
+        </div>
+        <h3 class="text-base font-bold text-brand-dark">শতভাগ হালাল ব্যবসা</h3>
+      </div>
+      <div class="glass-card rounded-2xl p-6 text-center shadow-lg shadow-indigo-950/5">
+        <div class="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 bg-gradient-to-tr from-brand-yellow to-amber-500 shadow-md">
+          <i class="fas fa-hands-holding-heart text-white text-lg"></i>
+        </div>
+        <h3 class="text-base font-bold text-brand-dark">নিবেদিত মানবসেবা</h3>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-12 fade-up">
+      <div class="glass-card rounded-3xl p-8 md:p-10 shadow-xl relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-purple/10 rounded-bl-full pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-brand-purple shadow-md">
+            <i class="fas fa-eye text-white text-lg"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-brand-dark">আমাদের ভিশন</h3>
+        </div>
+        <p class="text-brand-dark/85 leading-relaxed text-base mb-4">
+          আত্ব তাকওয়া ইসলামি তহবিল-এর স্বপ্ন হলো আল্লাহর উপর পূর্ণ তাওয়াক্কুল রেখে এবং রাসূলুল্লাহ ﷺ-এর দেখানো পথ অনুসরণ করে এমন একটি হালাল ব্যবসায়িক ব্যবস্থা গড়ে তোলা, যা মানুষের কল্যাণের মাধ্যম হবে। ইনশাআল্লাহ!
+        </p>
+        <p class="text-brand-dark/85 leading-relaxed text-base">
+          আমাদের স্বপ্ন এমন একটি সমাজ গড়ে তোলা, যেখানে মানুষ মানুষের জন্য এগিয়ে আসবে, বিপদে একে অপরের হাত ধরবে, এবং সকল কাজের মূল উদ্দেশ্য হবে আল্লাহ তা'য়ালার সন্তুষ্টি অর্জন।
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-8 md:p-10 shadow-xl relative overflow-hidden group">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-brand-peach/10 rounded-bl-full pointer-events-none"></div>
+        <div class="flex items-center gap-4 mb-6">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-brand-peach shadow-md">
+            <i class="fas fa-bullseye text-white text-lg"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-brand-dark">আমাদের মিশন</h3>
+        </div>
+        <p class="text-brand-dark/85 leading-relaxed text-base mb-4">
+          আমাদের প্রচেষ্টা হলো হালাল ব্যবসার মাধ্যমে অর্জিত সম্পদকে শুধু নিজেদের স্বার্থে সীমাবদ্ধ না রেখে তা সমাজের অসহায়, দরিদ্র ও বিপদগ্রস্ত মানুষের কল্যাণে ব্যয় করা।
+        </p>
+        <p class="text-brand-dark/85 leading-relaxed text-base">
+          আমরা চাই, আমাদের এই ক্ষুদ্র উদ্যোগ একদিন বহু মানুষের আশার আলো হয়ে উঠবে; কারও চোখের অশ্রু মুছে দিবে, কারও অভাব দূর করার মাধ্যম হবে এবং আল্লাহর রহমত লাভের একটি উপলক্ষ হয়ে দাঁড়াবে ইনশাআল্লাহ।
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FINANCIAL DASHBOARD -->
+<section id="fund" class="py-20 md:py-28 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-brand-teal/20 bg-white/40 text-brand-teal inline-block mb-3">স্বচ্ছতা ও আমানতদারিতা</span>
+      <h2 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tight">সদস্যদের সর্বমোট জমা ও লভ্যাংশ বিবরণী</h2>
+      <div class="w-20 h-1 mx-auto rounded-full mt-4 bg-gradient-to-r from-brand-purple to-brand-teal"></div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+
+      <div class="fade-up glass-card rounded-3xl p-8 md:p-10 shadow-xl transition-all">
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <p class="text-xs font-bold tracking-wide text-brand-purple uppercase">তাকওয়া পরিবারের</p>
+            <h3 class="text-brand-dark text-2xl font-black mt-1">সদস্যদের সর্বমোট জমা</h3>
+          </div>
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-gradient-to-tr from-brand-purple to-indigo-500 shadow-md">
+            <i class="fas fa-building-columns text-white text-2xl"></i>
+          </div>
+        </div>
+        <div class="text-5xl font-black tracking-tight text-brand-dark mb-2">২,০৪,০০০৳</div>
+        <p class="text-sm font-semibold text-brand-dark/60 mb-8">দুই লক্ষ চার হাজার টাকা মাত্র</p>
+        <div class="rounded-full h-3 mb-2 bg-brand-dark/10">
+          <div class="bar-fill h-3 rounded-full bg-gradient-to-r from-brand-purple to-brand-peach" style="width: 85%;"></div>
+        </div>
+      </div>
+
+      <div class="fade-up glass-card rounded-3xl p-8 md:p-10 shadow-xl transition-all border border-brand-peach/30 relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-32 h-32 bg-brand-peach/10 rounded-full blur-xl pointer-events-none"></div>
+        <div class="flex items-center justify-between mb-8">
+          <div>
+            <p class="text-xs font-bold tracking-wide text-brand-peach uppercase">তাকওয়া পরিবারের</p>
+            <h3 class="text-brand-dark text-2xl font-black mt-1">অর্জিত সর্বমোট লভ্যাংশ</h3>
+          </div>
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center bg-gradient-to-tr from-brand-peach to-orange-400 shadow-md">
+            <i class="fas fa-chart-line text-white text-2xl"></i>
+          </div>
+        </div>
+        <div class="text-5xl font-black tracking-tight text-brand-dark mb-2">১০,০০০৳</div>
+        <p class="text-sm font-semibold text-brand-dark/60 mb-8">দশ হাজার টাকা মাত্র</p>
+        <div class="flex items-center gap-3 rounded-2xl p-4 bg-brand-peach/10 border border-brand-peach/20">
+          <i class="fas fa-shield-halved text-brand-peach text-lg"></i>
+          <span class="text-sm font-bold text-brand-peach">শরীয়াহ সম্মত এবং সুদমুক্ত হালাল মুনাফা</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto fade-up">
+      <div class="text-center rounded-3xl p-8 border border-white/60 bg-white/30 backdrop-blur-md shadow-lg">
+        <i class="fas fa-hand-holding-heart text-brand-purple text-3xl mb-4 block"></i>
+        <p class="text-base font-semibold leading-relaxed text-brand-dark/85">
+          আল্লাহ তাআলার সন্তুষ্টি ও অশেষ রহমত লাভের আশায়, আমাদের সমিতির অর্জিত লভ্যাংশের একটি নির্ধারিত অংশ
+          <strong class="text-brand-purple">সদকা</strong>
+          হিসেবে গরিব অসহায় দ্বীনদার মানুষের কল্যাণে ব্যয় করা হয়।
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MEMBER DIRECTORY -->
+<section id="members" class="py-20 md:py-28 relative z-10 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-brand-purple/20 bg-white/40 text-brand-purple inline-block mb-3">আমাদের পরিবার</span>
+      <h2 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tight">আমাদের সম্মানিত সদস্যবৃন্দ</h2>
+      <div class="w-20 h-1 mx-auto rounded-full mt-4 bg-gradient-to-r from-brand-purple to-brand-teal"></div>
+    </div>
+
+    <div class="relative px-2 sm:px-12 fade-up">
+
+      <button id="prevBtn" class="absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white border border-white shadow-lg flex items-center justify-center text-brand-dark hover:bg-brand-purple hover:text-white transition-all z-10 focus:outline-none backdrop-blur-sm cursor-pointer" aria-label="পূর্ববর্তী">
+        <i class="fas fa-chevron-left text-sm"></i>
+      </button>
+
+      <div id="carouselTrack" class="carousel-container flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory pt-4">
+
+        <!-- Member 1 -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-purple/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-purple p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-purple text-white">জা</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-brand-peach/10 text-brand-peach shadow-sm">আহবায়ক</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ জাহাঙ্গীর আবেদ</h3>
+            <p class="text-xs italic text-brand-dark/50 mb-4">(সাগর)</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>ইমান্দিপুর, সাভার, ঢাকা</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ৪২,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01781666337" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01781-666337
+          </a>
+        </div>
+
+        <!-- Member 2 -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-teal/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-teal p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-teal text-white">ই</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-brand-purple/10 text-brand-purple shadow-sm">সদস্য সচিব</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ ইসহাক</h3>
+            <p class="text-xs italic text-brand-dark/50 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>ইমান্দিপুর, সাভার, ঢাকা</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ২৪,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01871249354" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01871-249354
+          </a>
+        </div>
+
+        <!-- Member 3 -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-purple/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-purple/60 p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-purple/25 text-brand-purple">আব</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ আবতাহী বিন হারুন</h3>
+            <p class="text-xs italic text-brand-dark/50 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>ইমান্দিপুর, সাভার, ঢাকা</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ১৮,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01618646444" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01618-646444
+          </a>
+        </div>
+
+        <!-- Member 4 -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-peach/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-peach p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-peach/25 text-brand-peach">আজ</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ আজিজুল হক্ব</h3>
+            <p class="text-xs italic text-brand-dark/50 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>বগুড়া</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ২৪,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:+8801748322283" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01748-322283
+          </a>
+        </div>
+
+        <!-- Member 5 -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-purple/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-purple p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-purple/20 text-brand-purple">কা</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ আব্দুল কাদের</h3>
+            <p class="text-xs italic text-gray-400 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>কলতাসুতি, জিরানী বাজার, ঢাকা</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ১২,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:+8801602839817" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01602-839817
+          </a>
+        </div>
+
+        <!-- Member 6 — FIX: removed carousel classes from inner overlay div -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-tr from-brand-purple/5 to-brand-teal/5 opacity-50 z-0 pointer-events-none"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-teal p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-teal/20 text-brand-teal">স</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ আব্দুল্লাহ সাকিব</h3>
+            <p class="text-xs italic text-gray-400 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>শরিফবাগ, ধামরাই</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ১২,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:+8801986489442" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md relative z-10">
+            <i class="fas fa-phone-alt"></i> 01986-489442
+          </a>
+        </div>
+
+        <!-- Member 7 — FIX: href corrected to match displayed number 01301-867071 -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-purple/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-purple p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-purple/20 text-brand-purple">য</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ ইয়াসিন আরাফাত</h3>
+            <p class="text-xs italic text-gray-400 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>মানিকগঞ্জ</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ২৪,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01301867071" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01301-867071
+          </a>
+        </div>
+
+        <!-- Member 8 -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-peach/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-peach p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-peach/20 text-brand-peach">আম</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ আল আমীন</h3>
+            <p class="text-xs italic text-gray-400 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>ইমান্দিপুর, সাভার, ঢাকা</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ১২,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01580786596" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01580-786596
+          </a>
+        </div>
+
+        <!-- Member 9 — FIX: avatar "কা" → "ও" (ওমর ফারুক) -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-teal/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-teal p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-teal/20 text-brand-teal">ও</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ ওমর ফারুক</h3>
+            <p class="text-xs italic text-gray-400 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>সানোড়া, ধামরাই, ঢাকা।</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ১২,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01837039924" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01837-039924
+          </a>
+        </div>
+
+        <!-- Member 10 — FIX: avatar "কা" → "বি" (বিন ইয়ামিন) -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-teal/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-teal p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-teal/20 text-brand-teal">বি</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ বিন ইয়ামিন</h3>
+            <p class="text-xs italic text-gray-400 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>কলতাসুতি, আশুলিয়া, ঢাকা।</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ১২,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01644925843" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01644-925843
+          </a>
+        </div>
+
+        <!-- Member 11 — FIX: avatar "কা" → "ই" (ইবরাহীম) -->
+        <div class="snap-start shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-card rounded-3xl p-6 shadow-xl lift flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-brand-teal/5 rounded-bl-full pointer-events-none"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center text-xl font-black border-2 border-dashed border-brand-teal p-1">
+                <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-teal/20 text-brand-teal">ই</span>
+              </div>
+              <span class="text-xs px-3 py-1 rounded-full font-bold bg-white/50 text-brand-dark/70 shadow-sm">সদস্য</span>
+            </div>
+            <h3 class="font-bold text-xl text-brand-dark mb-1">মুহাঃ ইবরাহীম</h3>
+            <p class="text-xs italic text-gray-400 mb-4">&nbsp;</p>
+            <div class="space-y-2 mb-6">
+              <div class="flex items-center gap-3 text-xs text-brand-dark/70 font-semibold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-location-dot text-brand-purple"></i>
+                </span>
+                <span>কলতাসুতি, আশুলিয়া, ঢাকা।</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs text-brand-dark/90 font-bold">
+                <span class="w-6 h-6 rounded-lg bg-white/5 flex items-center justify-center flex-shrink-0">
+                  <i class="fas fa-wallet text-brand-peach"></i>
+                </span>
+                <span class="text-brand-purple">সর্বমোট জমা- ১২,০০০</span>
+              </div>
+            </div>
+          </div>
+          <a href="tel:01648926116" class="w-full flex items-center justify-center gap-2.5 py-3 rounded-2xl font-bold text-sm text-white bg-brand-dark hover:bg-brand-purple transition-all shadow-md">
+            <i class="fas fa-phone-alt"></i> 01648-926116
+          </a>
+        </div>
+        <!-- FIX: removed the extra stray </div> that was here -->
+
+      </div><!-- closes carouselTrack -->
+
+      <button id="nextBtn" class="absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white border border-white shadow-lg flex items-center justify-center text-brand-dark hover:bg-brand-purple hover:text-white transition-all z-10 focus:outline-none backdrop-blur-sm cursor-pointer" aria-label="পরবর্তী">
+        <i class="fas fa-chevron-right text-sm"></i>
+      </button>
+
+    </div><!-- closes relative px-2 sm:px-12 -->
+
+    <div id="carouselDots" class="flex justify-center gap-2 mt-4 fade-up"></div>
+
+  </div>
+</section>
+
+
+<!-- TESTIMONIALS -->
+<section class="py-20 md:py-28 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-brand-peach/20 bg-white/40 text-brand-peach inline-block mb-3">অনুভূতি ও প্রেরণা</span>
+      <h2 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tight">সদস্যদের অনুভূতি</h2>
+      <div class="w-20 h-1 mx-auto rounded-full mt-4 bg-gradient-to-r from-brand-purple to-brand-peach"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+      <div class="lg:col-span-2 fade-up bg-brand-dark text-white rounded-3xl p-8 md:p-10 shadow-lg border border-white/10 relative overflow-hidden flex flex-col justify-between">
+        <span class="absolute top-0 right-4 text-9xl font-serif text-white/5 select-none pointer-events-none">"</span>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex gap-1 text-brand-yellow">
+              <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-md bg-white/5 border border-white/10 text-brand-yellow">আহবায়ক সাহেবের অনুভুতি</span>
+          </div>
+          <blockquote class="text-lg md:text-xl font-medium leading-relaxed mb-8 text-indigo-50">
+            "আজকের সময়ে মানুষ নিজের কথা ভাবতেই বেশি ব্যস্ত। এমন সময়ে কিছু মানুষ একসাথে হয়ে সমাজের কল্যাণে কাজ করার স্বপ্ন দেখছে—এটাই আমাকে সবচেয়ে বেশি অনুপ্রাণিত করে। আত্ব তাকওয়া ইসলামি তহবিলের সাথে যুক্ত হতে পেরে আমি অত্যন্ত গর্বিত।"
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 pt-6 border-t border-white/10 relative z-10">
+          <div class="w-14 h-14 rounded-full flex-shrink-0 flex items-center justify-center text-lg font-bold bg-gradient-to-tr from-brand-purple to-brand-peach text-white p-0.5 shadow-md">
+            <span class="w-full h-full rounded-full flex items-center justify-center bg-brand-dark border border-white/10">জা</span>
+          </div>
+          <div>
+            <p class="font-bold text-base text-white tracking-wide">মুহাঃ জাহাঙ্গীর আবেদ সাগর</p>
+            <p class="text-xs text-brand-yellow flex items-center gap-1.5 mt-0.5">
+              <i class="fas fa-shield-halved text-[10px]"></i> আহবায়ক, আত্ব তাকওয়া তহবিল
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up glass-card rounded-3xl p-8 shadow-lg relative overflow-hidden flex flex-col justify-between">
+        <span class="absolute top-0 right-4 text-9xl font-serif text-brand-purple/5 select-none pointer-events-none">"</span>
+        <div class="relative z-10">
+          <div class="flex gap-1 text-brand-peach mb-6">
+            <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+          </div>
+          <blockquote class="text-brand-dark/80 text-base leading-relaxed mb-8 font-medium">
+            "আমরা বিশ্বাস করি, আল্লাহর সন্তুষ্টির জন্য করা ছোট একটি কাজও মানুষের জীবনে বড় পরিবর্তন আনতে পারে। এই তহবিলের মাধ্যমে আমরা হালাল উপার্জনকে মানবসেবার সাথে যুক্ত করার একটি সুন্দর প্রচেষ্টা চালিয়ে যাচ্ছি, আল্লাহ তা'য়ালা আমাদের সকলকে কবুল করুন।"
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 pt-6 border-t border-brand-dark/5 relative z-10">
+          <div class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold bg-gradient-to-tr from-brand-purple to-brand-teal text-white p-0.5 shadow-sm">
+            <span class="w-full h-full rounded-full flex items-center justify-center bg-white text-brand-dark">আব</span>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-brand-dark">মুহাঃ আবতাহী বিন হারুন</p>
+            <p class="text-xs text-brand-purple mt-0.5 font-bold">সম্মানিত সদস্য</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up glass-card rounded-3xl p-8 shadow-lg border-l-4 border-l-brand-peach relative overflow-hidden flex flex-col justify-between">
+        <span class="absolute top-0 right-4 text-9xl font-serif text-brand-purple/5 select-none pointer-events-none">"</span>
+        <div class="relative z-10">
+          <div class="flex gap-1 text-brand-peach mb-6">
+            <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+          </div>
+          <blockquote class="text-brand-dark/80 text-base leading-relaxed mb-8 font-medium">
+            "কোনো অসহায় মানুষের মুখে হাসি ফোটাতে পারা, কোনো বিপদগ্রস্ত মানুষের পাশে দাঁড়াতে পারা—এগুলোই আমাদের সবচেয়ে বড় অর্জন। আত্ব তাকওয়া ইসলামি তহবিল সেই মানবিক দায়িত্ববোধ থেকেই এগিয়ে চলেছে।"
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 pt-6 border-t border-brand-dark/5 relative z-10">
+          <div class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold bg-gradient-to-tr from-brand-peach to-orange-400 text-white p-0.5 shadow-sm">
+            <span class="w-full h-full rounded-full flex items-center justify-center bg-white text-brand-peach">ই</span>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-brand-dark">মুহাঃ ইসহাক</p>
+            <p class="text-xs text-brand-peach mt-0.5 font-bold">সদস্য সচিব</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up glass-card rounded-3xl p-8 shadow-lg relative overflow-hidden flex flex-col justify-between">
+        <span class="absolute top-0 right-4 text-9xl font-serif text-brand-purple/5 select-none pointer-events-none">"</span>
+        <div class="relative z-10">
+          <div class="flex gap-1 text-brand-teal mb-6">
+            <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+          </div>
+          <blockquote class="text-brand-dark/80 text-base leading-relaxed mb-8 font-medium">
+            "আমাদের স্বপ্ন শুধু একটি সফল প্রতিষ্ঠান গড়ে তোলা নয়; বরং এমন একটি উদ্যোগ প্রতিষ্ঠা করা, যা মানুষের উপকারে আসবে এবং সমাজে সহযোগিতা ও ভ্রাতৃত্বের সংস্কৃতি গড়ে তুলবে।"
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 pt-6 border-t border-brand-dark/5 relative z-10">
+          <div class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold bg-gradient-to-tr from-brand-teal to-cyan-500 text-white p-0.5 shadow-sm">
+            <span class="w-full h-full rounded-full flex items-center justify-center bg-white text-brand-dark">স</span>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-brand-dark">মুহাঃ আব্দুল্লাহ সাকিব</p>
+            <p class="text-xs text-brand-teal mt-0.5 font-bold">সম্মানিত সদস্য</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up bg-gradient-to-tr from-brand-purple to-indigo-600 text-white rounded-3xl p-8 shadow-lg border border-white/10 relative overflow-hidden flex flex-col justify-between">
+        <span class="absolute top-0 right-4 text-9xl font-serif text-white/5 select-none pointer-events-none">"</span>
+        <div class="relative z-10">
+          <div class="flex gap-1 text-brand-yellow mb-6">
+            <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+          </div>
+          <blockquote class="text-indigo-50 text-base leading-relaxed mb-8 font-medium">
+            "আমরা হয়তো ছোট পরিসরে শুরু করেছি, কিন্তু আমাদের স্বপ্ন অনেক বড়। আল্লাহ তাআলা চাইলে এই ক্ষুদ্র প্রচেষ্টাই একদিন বহু মানুষের উপকারের কারণ হবে এবং অসংখ্য মানুষের জীবনে আশার আলো ছড়াবে।"
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 pt-6 border-t border-white/10 relative z-10">
+          <div class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold bg-white text-brand-purple p-0.5 shadow-sm">
+            <span class="w-full h-full rounded-full flex items-center justify-center bg-indigo-600 text-white">য</span>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-white">মুহাঃ ইয়াসিন আরাফাত</p>
+            <p class="text-xs text-brand-yellow mt-0.5 font-bold">সম্মানিত সদস্য</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up glass-card rounded-3xl p-8 shadow-lg border-t-4 border-t-brand-purple relative overflow-hidden flex flex-col justify-between">
+        <span class="absolute top-0 right-4 text-9xl font-serif text-brand-purple/5 select-none pointer-events-none">"</span>
+        <div class="relative z-10">
+          <div class="flex gap-1 text-brand-purple mb-6">
+            <i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i><i class="fas fa-star text-xs"></i>
+          </div>
+          <blockquote class="text-brand-dark/80 text-base leading-relaxed mb-8 font-medium">
+            "মানুষের জন্য কিছু করার ইচ্ছা থেকেই আমাদের এই পথচলা। আমরা চাই, আমাদের প্রতিটি পদক্ষেপে সততা, আমানতদারিতা এবং মানবসেবার চেতনা ফুটে উঠুক, যাতে আল্লাহ তাআলার সন্তুষ্টি অর্জন করতে পারি।"
+          </blockquote>
+        </div>
+        <div class="flex items-center gap-4 pt-6 border-t border-brand-dark/5 relative z-10">
+          <div class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center text-sm font-bold bg-gradient-to-tr from-brand-purple to-indigo-500 text-white p-0.5 shadow-sm">
+            <span class="w-full h-full rounded-full flex items-center justify-center bg-white text-brand-dark">আম</span>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-brand-dark">মুহাঃ আল আমীন</p>
+            <p class="text-xs text-brand-purple mt-0.5 font-bold">সম্মানিত সদস্য</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact" class="py-20 md:py-28 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-16 fade-up">
+      <span class="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full border border-brand-purple/20 bg-white/40 text-brand-purple inline-block mb-3">যোগাযোগ করুন</span>
+      <h2 class="text-3xl md:text-5xl font-black text-brand-dark tracking-tight">আমাদের সাথে যোগাযোগ করুন</h2>
+      <div class="w-20 h-1 mx-auto rounded-full mt-4 bg-gradient-to-r from-brand-purple to-brand-peach"></div>
+    </div>
+
+    <div class="max-w-lg mx-auto fade-up">
+      <div class="rounded-3xl p-10 text-center shadow-2xl relative overflow-hidden bg-brand-dark border border-white/10">
+        <div class="absolute -top-16 -left-16 w-36 h-36 bg-brand-purple/20 rounded-full blur-2xl"></div>
+        <div class="absolute -bottom-16 -right-16 w-36 h-36 bg-brand-teal/20 rounded-full blur-2xl"></div>
+
+        <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6 bg-gradient-to-tr from-brand-purple to-brand-peach shadow-lg relative z-10">
+          <i class="fas fa-mosque text-white text-2xl"></i>
+        </div>
+        <h3 class="text-white text-2xl font-black mb-1 relative z-10">আত্ব তাকওয়া ইসলামি তহবিল</h3>
+        <p class="text-xs font-bold tracking-widest uppercase mb-8 text-brand-yellow relative z-10">সুদমুক্ত সমৃদ্ধ সমাজ গড়ার প্রয়াস</p>
+
+        <div class="space-y-4 text-left mb-8 relative z-10">
+          <div class="flex items-center gap-4 rounded-2xl p-4 bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-brand-purple">
+              <i class="fas fa-map-marker-alt text-white text-sm"></i>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase font-bold text-white/50">ঠিকানা</p>
+              <p class="text-white font-bold text-sm">ইমান্দিপুর, সাভার, ঢাকা — ১৩৪০</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 rounded-2xl p-4 bg-white/5 border border-white/10 backdrop-blur-sm">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 bg-brand-peach">
+              <i class="fas fa-phone text-white text-sm"></i>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase font-bold text-white/50">মোবাইল (সদস্য সচিব)</p>
+              <a href="tel:01871249354" class="text-white font-bold text-sm hover:text-brand-yellow transition-all">01871-249354</a>
+            </div>
+          </div>
+        </div>
+
+        <a href="tel:01871249354" class="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-bold text-base text-white transition-all hover:shadow-lg shadow-indigo-500/10 bg-gradient-to-r from-brand-purple to-brand-peach transform hover:scale-[1.02] active:scale-95 relative z-10">
+          <i class="fas fa-phone-volume"></i> এখনই কল করুন
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="relative z-10 overflow-hidden bg-brand-dark border-t border-white/10 text-white/80">
+  <div class="absolute bottom-0 left-0 w-80 h-80 bg-brand-purple/10 rounded-full blur-3xl pointer-events-none"></div>
+  <div class="absolute top-0 right-0 w-80 h-80 bg-brand-teal/10 rounded-full blur-3xl pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 lg:gap-16">
+
+      <div class="md:col-span-5 space-y-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 bg-gradient-to-tr from-brand-purple to-brand-peach">
+            <i class="fas fa-star-and-crescent text-white"></i>
+          </div>
+          <div class="leading-tight">
+            <span class="text-white font-black text-lg block tracking-wide">আত্ব তাকওয়া</span>
+            <span class="text-xs font-bold text-brand-yellow">ইসলামি তহবিল</span>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed text-white/70">
+          আল্লাহর ওপর পূর্ণ তাওয়াক্কুল রেখে, রাসূলুল্লাহ ﷺ-এর জীবন-আদর্শ অনুসরণে হালাল উপায়ে অর্জিত অর্থনৈতিক উন্নয়ন এবং নিবেদিত মানবসেবার মাধ্যমে আল্লাহর সন্তুষ্টি অর্জনের একটি বিনম্র প্রয়াস।
+        </p>
+        <div class="rounded-2xl p-4 bg-white/5 border border-white/10 shadow-inner">
+          <p class="text-xs font-bold text-brand-yellow mb-1.5 uppercase tracking-wider flex items-center gap-1.5">
+            <i class="fas fa-circle-check text-[10px]"></i> আমাদের মূল আদর্শ
+          </p>
+          <p class="text-xs text-white/60 font-medium">সততা • আমানতদারিতা • মানবসেবা • আল্লাহর উপর পূর্ণ তাওয়াক্কুল</p>
+        </div>
+      </div>
+
+      <div class="md:col-span-3 space-y-4">
+        <h4 class="font-bold text-base text-white tracking-wider border-b border-white/10 pb-2 inline-block w-full">দ্রুত লিঙ্ক</h4>
+        <ul class="space-y-3">
+          <li><a href="#home" class="text-sm text-white/60 hover:text-brand-yellow transition-all duration-300 flex items-center gap-2 group"><i class="fas fa-chevron-right text-[10px] text-brand-purple group-hover:translate-x-1 transition-transform"></i><span>হোম</span></a></li>
+          <li><a href="#mission" class="text-sm text-white/60 hover:text-brand-yellow transition-all duration-300 flex items-center gap-2 group"><i class="fas fa-chevron-right text-[10px] text-brand-purple group-hover:translate-x-1 transition-transform"></i><span>আমাদের লক্ষ্য</span></a></li>
+          <li><a href="#members" class="text-sm text-white/60 hover:text-brand-yellow transition-all duration-300 flex items-center gap-2 group"><i class="fas fa-chevron-right text-[10px] text-brand-purple group-hover:translate-x-1 transition-transform"></i><span>সদস্যবৃন্দ</span></a></li>
+          <li><a href="#fund" class="text-sm text-white/60 hover:text-brand-yellow transition-all duration-300 flex items-center gap-2 group"><i class="fas fa-chevron-right text-[10px] text-brand-purple group-hover:translate-x-1 transition-transform"></i><span>তহবিল বিবরণী</span></a></li>
+          <li><a href="#contact" class="text-sm text-white/60 hover:text-brand-yellow transition-all duration-300 flex items-center gap-2 group"><i class="fas fa-chevron-right text-[10px] text-brand-purple group-hover:translate-x-1 transition-transform"></i><span>যোগাযোগ</span></a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 space-y-4">
+        <h4 class="font-bold text-base text-white tracking-wider border-b border-white/10 pb-2 inline-block w-full">অফিসিয়াল যোগাযোগ</h4>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 text-brand-yellow">
+              <i class="fas fa-map-marker-alt text-xs"></i>
+            </span>
+            <p class="text-sm text-white/70 leading-relaxed font-medium">ইমান্দিপুর, সাভার, ঢাকা। ১৩৪০</p>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 text-brand-yellow">
+              <i class="fas fa-phone text-xs"></i>
+            </span>
+            <a href="tel:01871249354" class="text-sm text-white/70 hover:text-brand-yellow font-bold transition-all">
+              01871-249354 (সদস্য সচিব)
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="border-t border-white/5 bg-black/20 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-xs text-white/40 font-semibold">© আবতাহী বিন হারুন। সর্বস্বত্ব সংরক্ষিত।</p>
+      <p class="text-xs text-brand-yellow/60 font-bold tracking-wide flex items-center gap-1">
+        <i class="fas fa-heart text-brand-peach text-[9px] animate-pulse"></i> بَارَكَ اللَّهُ فِيكُمْ
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+  document.addEventListener('click', e => { if (!e.target.closest('nav')) mobileMenu.classList.remove('open'); });
+
+  const fadeEls = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+  }, { threshold: 0.10 });
+  fadeEls.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      nav.classList.add('shadow-xl', 'shadow-indigo-950/5', 'py-1');
+      nav.style.background = "rgba(255, 255, 255, 0.85)";
+    } else {
+      nav.classList.remove('shadow-xl', 'shadow-indigo-950/5', 'py-1');
+      nav.style.background = "rgba(255, 255, 255, 0.7)";
+    }
+  });
+
+  const track = document.getElementById('carouselTrack');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const dotsContainer = document.getElementById('carouselDots');
+
+  function getVisibleCardsCount() {
+    if (window.innerWidth >= 1024) return 3;
+    if (window.innerWidth >= 640) return 2;
+    return 1;
+  }
+
+  function getCardStep() {
+    const cards = track.children;
+    if (cards.length < 2) return track.clientWidth;
+    return cards[1].offsetLeft - cards[0].offsetLeft;
+  }
+
+  function updateCarouselControls() {
+    const maxScrollLeft = track.scrollWidth - track.clientWidth;
+    if (track.scrollLeft <= 5) {
+      prevBtn.classList.add('opacity-40', 'cursor-not-allowed');
+    } else {
+      prevBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+    }
+    if (track.scrollLeft >= maxScrollLeft - 5) {
+      nextBtn.classList.add('opacity-40', 'cursor-not-allowed');
+    } else {
+      nextBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+    }
+    const visibleCount = getVisibleCardsCount();
+    const activeIndex = Math.round(track.scrollLeft / (getCardStep() * visibleCount));
+    const dots = dotsContainer.children;
+    for (let i = 0; i < dots.length; i++) {
+      if (i === activeIndex) {
+        dots[i].classList.add('bg-brand-purple', 'w-6');
+        dots[i].classList.remove('bg-gray-300', 'w-2');
+      } else {
+        dots[i].classList.remove('bg-brand-purple', 'w-6');
+        dots[i].classList.add('bg-gray-300', 'w-2');
+      }
+    }
+  }
+
+  function createDots() {
+    dotsContainer.innerHTML = '';
+    const cards = track.children;
+    const visibleCount = getVisibleCardsCount();
+    const dotsCount = Math.ceil(cards.length / visibleCount);
+    for (let i = 0; i < dotsCount; i++) {
+      const dot = document.createElement('button');
+      dot.className = 'h-2 rounded-full transition-all duration-300 focus:outline-none cursor-pointer';
+      dot.className += i === 0 ? ' bg-brand-purple w-6' : ' bg-gray-300 w-2';
+      dot.addEventListener('click', () => {
+        track.scrollTo({ left: i * getCardStep() * visibleCount, behavior: 'smooth' });
+      });
+      dotsContainer.appendChild(dot);
+    }
+  }
+
+  nextBtn.addEventListener('click', () => {
+    const visibleCount = getVisibleCardsCount();
+    track.scrollBy({ left: getCardStep() * visibleCount, behavior: 'smooth' });
+  });
+
+  prevBtn.addEventListener('click', () => {
+    const visibleCount = getVisibleCardsCount();
+    track.scrollBy({ left: -getCardStep() * visibleCount, behavior: 'smooth' });
+  });
+
+  track.addEventListener('scroll', updateCarouselControls);
+  window.addEventListener('resize', () => { createDots(); updateCarouselControls(); });
+  setTimeout(() => { createDots(); updateCarouselControls(); }, 300);
+</script>
+
+</body>
+          </html>
